@@ -110,3 +110,28 @@ c04d4193-2292-11ef-bcdd-0242ac190002:1-8
 
 
 </pre>
+
+
+<pre>
+https://www.percona.com/blog/database-daily-ops-series-gtid-replication/
+
+Example from show slave status\G
+Retrieved_Gtid_Set: 46fdb7ad-5852-11e6-92c9-0800274fb806:1-13,4fbe2d57-5843-11e6-9268-0800274fb806:1-3
+Executed_Gtid_Set: 46fdb7ad-5852-11e6-92c9-0800274fb806:1-8,4fbe2d57-5843-11e6-9268-0800274fb806:1-3,81a567a8-5852-11e6-92cb-0800274fb806:1
+
+
+
+./gaps.py
+Enter Retrieved_Gtid_Set: 46fdb7ad-5852-11e6-92c9-0800274fb806:1-13,4fbe2d57-5843-11e6-9268-0800274fb806:1-3
+Enter Executed_Gtid_Set: 46fdb7ad-5852-11e6-92c9-0800274fb806:1-8,4fbe2d57-5843-11e6-9268-0800274fb806:1-3,81a567a8-5852-11e6-92cb-0800274fb806:1
+The gaps are: [9, 10, 11, 12, 13]
+46fdb7ad-5852-11e6-92c9-0800274fb806:9
+46fdb7ad-5852-11e6-92c9-0800274fb806:10
+46fdb7ad-5852-11e6-92c9-0800274fb806:11
+46fdb7ad-5852-11e6-92c9-0800274fb806:12
+46fdb7ad-5852-11e6-92c9-0800274fb806:13
+
+GTID_SUBTRACT:
+46fdb7ad-5852-11e6-92c9-0800274fb806:9-13
+
+</pre>
