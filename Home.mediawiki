@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS rollback.OffMap_XXX LIKE chaos.OffMap
 Query OK, 0 rows affected (0.01 sec)
 
 --------------
-TRUNCATE rollback.OffrMap_XXX
+TRUNCATE rollback.OffMap_XXX
 --------------
 
 Query OK, 0 rows affected (0.01 sec)
